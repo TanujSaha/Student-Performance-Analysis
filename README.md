@@ -2,6 +2,8 @@
 
 A data science and machine learning web application built with **Python** and **Streamlit** that cleans raw student academic data, performs Exploratory Data Analysis (EDA), trains a Linear Regression model, and predicts final examination scores in real time.
 
+Live link: https://student-performance-analysis-ddvkcuiu7jinbwtzhy4xs8.streamlit.app/
+
 ## Features
 
 - **Automated Data Cleaning:** Handles unpreprocessed CSV files by normalizing column headers, stripping attached units (e.g., `85%`, `6.4 hrs`), removing duplicate records, auto-filling missing student IDs, and applying mean imputation for missing numerical values.
