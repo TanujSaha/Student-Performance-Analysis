@@ -19,21 +19,58 @@ st.set_page_config(
 
 st.markdown("""
     <style>
-        .stApp {
-            background-color: #F8FAFC;
-            color: #1E293B;
+        /* Force light theme globally regardless of user OS/browser settings */
+        :root {
+            color-scheme: light !important;
+        }
+        .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+            background-color: #F8FAFC !important;
+            color: #1E293B !important;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
+        /* Top header bar */
+        header[data-testid="stHeader"] {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+        }
+        header[data-testid="stHeader"] * {
+            color: #0F172A !important;
+        }
+        /* Sidebar & all text inside it */
         [data-testid="stSidebar"] {
-            background-color: #FFFFFF;
-            border-right: 1px solid #E2E8F0;
+            background-color: #FFFFFF !important;
+            border-right: 1px solid #E2E8F0 !important;
         }
-        h1, h2, h3 {
-            color: #0F172A;
-            font-weight: 700;
+        [data-testid="stSidebar"] h1,
+        [data-testid="stSidebar"] h2,
+        [data-testid="stSidebar"] h3,
+        [data-testid="stSidebar"] p,
+        [data-testid="stSidebar"] span,
+        [data-testid="stSidebar"] label,
+        [data-testid="stSidebar"] div {
+            color: #0F172A !important;
         }
+        /* File uploader box in sidebar */
+        [data-testid="stFileUploaderDropzone"] {
+            background-color: #F8FAFC !important;
+            border: 1px dashed #94A3B8 !important;
+            color: #0F172A !important;
+        }
+        [data-testid="stFileUploaderDropzone"] * {
+            color: #334155 !important;
+        }
+        [data-testid="stFileUploaderDropzone"] button {
+            background-color: #FFFFFF !important;
+            color: #2563EB !important;
+            border: 1px solid #CBD5E1 !important;
+        }
+        /* Main headings & standard text */
+        h1, h2, h3, h4, p, li, label {
+            color: #0F172A !important;
+        }
+        /* KPI Cards */
         .kpi-card {
-            background-color: #FFFFFF;
+            background-color: #FFFFFF !important;
             padding: 20px;
             border-radius: 12px;
             border: 1px solid #E2E8F0;
@@ -44,7 +81,7 @@ st.markdown("""
         .kpi-title {
             font-size: 0.85rem;
             font-weight: 600;
-            color: #64748B;
+            color: #64748B !important;
             text-transform: uppercase;
             letter-spacing: 0.05em;
             margin-bottom: 8px;
@@ -52,23 +89,27 @@ st.markdown("""
         .kpi-value {
             font-size: 2rem;
             font-weight: 700;
-            color: #2563EB;
+            color: #2563EB !important;
             margin: 0;
         }
         .kpi-sub {
             font-size: 0.8rem;
-            color: #7C3AED;
+            color: #7C3AED !important;
             margin-top: 4px;
             font-weight: 500;
         }
+        /* Prediction Result Card */
         .result-card {
-            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
-            color: #FFFFFF;
+            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%) !important;
+            color: #FFFFFF !important;
             padding: 28px;
             border-radius: 16px;
             box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.25);
             text-align: center;
             margin-top: 20px;
+        }
+        .result-card * {
+            color: #FFFFFF !important;
         }
         .result-label {
             font-size: 1rem;
@@ -81,15 +122,18 @@ st.markdown("""
             font-weight: 800;
             margin: 0;
         }
+        /* Info Banner */
         .info-box {
-            background-color: #EFF6FF;
+            background-color: #EFF6FF !important;
             border-left: 4px solid #2563EB;
             padding: 16px;
             border-radius: 8px;
             margin-bottom: 20px;
+            color: #1E293B !important;
         }
+        /* Empty State */
         .empty-state {
-            background-color: #FFFFFF;
+            background-color: #FFFFFF !important;
             border: 2px dashed #CBD5E1;
             border-radius: 16px;
             padding: 48px 24px;
@@ -99,12 +143,12 @@ st.markdown("""
         .empty-title {
             font-size: 1.5rem;
             font-weight: 700;
-            color: #0F172A;
+            color: #0F172A !important;
             margin-bottom: 8px;
         }
         .empty-desc {
             font-size: 1rem;
-            color: #64748B;
+            color: #64748B !important;
             max-width: 520px;
             margin: 0 auto;
         }
