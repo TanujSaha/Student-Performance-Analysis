@@ -64,6 +64,16 @@ st.markdown("""
             color: #2563EB !important;
             border: 1px solid #CBD5E1 !important;
         }
+        /* Uploaded file pill in sidebar */
+        [data-testid="stFileUploaderFile"] {
+            background-color: #EFF6FF !important;
+            border: 1px solid #BFDBFE !important;
+            border-radius: 8px !important;
+            padding: 6px 10px !important;
+        }
+        [data-testid="stFileUploaderFile"] * {
+            color: #0F172A !important;
+        }
         /* Main headings & standard text */
         h1, h2, h3, h4, p, li, label {
             color: #0F172A !important;
